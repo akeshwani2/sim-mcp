@@ -6,6 +6,9 @@ import { Role, TextMessage } from "@copilotkit/runtime-client-gql";
 import { ArrowUp, StopCircle, RefreshCw } from "lucide-react";
 import { Markdown } from "@copilotkit/react-ui";
 import { ToolCallRenderer } from "./ToolCallRenderer";
+// Import the tools registry
+import { tools } from "@/app/tools";
+
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ChatMessage = any;
@@ -71,6 +74,34 @@ export function CustomChatUI({
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [visibleMessages]);
+
+  // Initialize tools on component mount
+  useEffect(() => {
+    // This will force the agent to be aware of all available tools
+    const availableTools = Object.keys(tools);
+    console.log("Initializing available tools:", availableTools);
+    
+    // Send an initial system message that lists available tools
+    if (availableTools.length > 0) {
+      const toolNames = availableTools.map(id => tools[id].name).join(", ");
+      
+      // Create a system message to inform the agent about available tools
+      // Use setMessages instead of appendMessage to avoid showing in UI
+      setMessages(prevMessages => {
+        // Create a system message
+        const systemMessage = new TextMessage({
+          content: `Available tools initialized: ${toolNames}. You can use these tools to help the user.`,
+          role: Role.System,
+          id: "tool-initialization",
+          // We can't use 'hidden' directly as it's not in the type
+          metadata: { hidden: true } // Store hidden flag in metadata instead
+        });
+        
+        // Add the system message at the beginning of the conversation
+        return [systemMessage, ...prevMessages];
+      });
+    }
+  }, [setMessages]);
 
   const sendMessage = () => {
     if (inputValue.trim() && !isLoading) {
@@ -193,9 +224,13 @@ export function CustomChatUI({
             <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">{labels.initial}</p>
           </div>
         ) : (
+          // In the Messages section where you map through visibleMessages
           <div className="space-y-4">
-            {visibleMessages.map((message) => {
-              const msg = message as ChatMessage;
+            {visibleMessages
+            // Filter out hidden messages
+            .filter((message: ChatMessage) => !message.metadata?.hidden)
+            .map((message) => {
+            const msg = message as ChatMessage;
               const isToolCall = 
                 msg.__typename === "ActionExecutionMessage" || 
                 (typeof msg.id === 'string' && msg.id.includes('call_')) ||

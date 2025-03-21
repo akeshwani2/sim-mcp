@@ -76,32 +76,31 @@ export function CustomChatUI({
   }, [visibleMessages]);
 
   // Initialize tools on component mount
-  useEffect(() => {
-    // This will force the agent to be aware of all available tools
-    const availableTools = Object.keys(tools);
-    console.log("Initializing available tools:", availableTools);
+// Initialize tools on component mount
+// Initialize tools on component mount
+useEffect(() => {
+  // This will force the agent to be aware of all available tools
+  const availableTools = Object.keys(tools);
+  console.log("Initializing available tools:", availableTools);
+  
+  // Send an initial system message that lists available tools
+  if (availableTools.length > 0) {
+    const toolNames = availableTools.map(id => tools[id].name).join(", ");
     
-    // Send an initial system message that lists available tools
-    if (availableTools.length > 0) {
-      const toolNames = availableTools.map(id => tools[id].name).join(", ");
-      
-      // Create a system message to inform the agent about available tools
-      // Use setMessages instead of appendMessage to avoid showing in UI
-      setMessages(prevMessages => {
-        // Create a system message
-        const systemMessage = new TextMessage({
-          content: `Available tools initialized: ${toolNames}. You can use these tools to help the user.`,
-          role: Role.System,
-          id: "tool-initialization",
-          // We can't use 'hidden' directly as it's not in the type
-          metadata: { hidden: true } // Store hidden flag in metadata instead
-        });
-        
-        // Add the system message at the beginning of the conversation
-        return [systemMessage, ...prevMessages];
-      });
-    }
-  }, [setMessages]);
+    // Create a system message to inform the agent about available tools
+    const systemMessage = new TextMessage({
+      content: `Available tools initialized: ${toolNames}. You can use these tools to help the user.`,
+      role: Role.System,
+      id: "tool-initialization",
+    });
+    
+    // Add the hidden property after creation to bypass type checking
+    (systemMessage as any).metadata = { hidden: true };
+    
+    // Add the system message to make the agent aware of tools
+    appendMessage(systemMessage);
+  }
+}, [appendMessage]);
 
   const sendMessage = () => {
     if (inputValue.trim() && !isLoading) {
@@ -228,7 +227,11 @@ export function CustomChatUI({
           <div className="space-y-4">
             {visibleMessages
             // Filter out hidden messages
-            .filter((message: ChatMessage) => !message.metadata?.hidden)
+            .filter((message: ChatMessage) => {
+              return !message.metadata?.hidden && 
+                     message.id !== "tool-initialization" && 
+                     !(message.content && message.content.includes("Available tools initialized:"));
+            })
             .map((message) => {
             const msg = message as ChatMessage;
               const isToolCall = 

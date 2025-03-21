@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import { useLocalStorage } from '../hooks/useLocalStorage'
+import Link from 'next/link'
 
 type ConnectionType = 'stdio' | 'sse'
 
@@ -204,12 +205,12 @@ export function MCPConfigForm() {
       </header>
 
       {totalServers === 0 ? (
-        <div className="flex flex-col items-center justify-center h-40 text-zinc-600 border border-zinc-800 rounded-md bg-zinc-900/30">
+        <div className="flex flex-col items-center justify-center h-40 text-zinc-600 border border-zinc-800 rounded-md bg-background">
           <p className="text-sm mb-3">
             Visit the{' '}
-            <a href="/marketplace" className="text-zinc-400 hover:text-zinc-300">
+            <Link href="/w/agents/marketplace" className="text-zinc-400 hover:text-zinc-300">
               marketplace
-            </a>{' '}
+            </Link>{' '}
             to find a server to connect to!
           </p>
           <button
@@ -224,7 +225,7 @@ export function MCPConfigForm() {
         <div className="grid grid-cols-1 gap-3">
           <button
             onClick={() => setShowAddServerForm(true)}
-            className="px-3 hover:scale-105 transition-all duration-300 cursor-pointer py-1.5 bg-zinc-900 text-zinc-400 text-center justify-center rounded border border-zinc-800 hover:bg-zinc-800 flex items-center gap-1.5 text-xs"
+            className="px-3 hover:scale-105 transition-all duration-300 cursor-pointer py-1.5 bg-background text-zinc-400 text-center justify-center rounded border border-zinc-800 hover:bg-zinc-800 flex items-center gap-1.5 text-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Server
@@ -244,7 +245,7 @@ export function MCPConfigForm() {
               </div>
 
               <div className="flex flex-col items-start">
-                <div className="mb-2 inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs border border-zinc-700 bg-zinc-800/50">
+                <div className="mb-2 inline-flex items-center px-1.5 py-0.5 rounded-sm text-xs border border-zinc-700 bg-background">
                   {config.transport === 'stdio' ? (
                     <TerminalSquare className="w-3 h-3 mr-1 text-zinc-500" />
                   ) : (
@@ -273,7 +274,7 @@ export function MCPConfigForm() {
       )}
 
       {showAddServerForm && (
-        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-background/40 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="bg-zinc-900 border border-zinc-800 rounded-lg w-full max-w-md overflow-hidden">
             <div className="flex justify-between items-center p-4 border-b border-zinc-800">
               <h2 className="text-zinc-300 text-sm font-medium">Add Server</h2>

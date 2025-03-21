@@ -105,6 +105,9 @@ export function getTool(toolId: string): ToolConfig | undefined {
   if (toolId.startsWith('custom_')) {
     return getCustomTool(toolId)
   }
+  
+  // Add logging to help debug tool availability
+  console.log(`Tool not found: ${toolId}. Available tools: ${Object.keys(tools).join(', ')}`)
 
   return undefined
 }

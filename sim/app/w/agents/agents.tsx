@@ -49,7 +49,7 @@ export default function Agents() {
             labels={{
               title: "",
               initial: "How can I help you today?",
-              placeholder: "Ask Echo a question...",
+              placeholder: "Ask Sim a question...",
             }}
           />
         </div>

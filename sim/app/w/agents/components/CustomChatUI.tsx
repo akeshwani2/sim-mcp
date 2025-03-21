@@ -175,7 +175,7 @@ export function CustomChatUI({
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-background">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+      <div className="flex items-center justify-between  px-4 py-3 dark:border-zinc-800">
         <h2 className="text-base font-medium text-zinc-800 dark:text-zinc-200">{labels.title}</h2>
         <button
           onClick={reloadMessages}
@@ -248,7 +248,7 @@ export function CustomChatUI({
       </div>
 
       {/* Input */}
-      <div className="border-t border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-background">
+      <div className=" bg-white px-4 dark:border-zinc-800 dark:bg-background">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -271,7 +271,7 @@ export function CustomChatUI({
               setInputValue(newValue);
             }}
             placeholder={labels.placeholder}
-            className="flex-1 resize-none overflow-x-auto rounded-md border border-zinc-200 bg-background px-3 py-2 text-sm text-zinc-800 outline-none focus:border-blue-500 focus:ring-0.5 focus:ring-white dark:border-zinc-700 dark:bg-background dark:text-zinc-200 dark:focus:border-blue-400 dark:focus:ring-blue-400"
+            className="flex-1 resize-none overflow-x-auto rounded-md border border-zinc-200 bg-background px-3 py-2 text-sm text-zinc-800 outline-none focus:border-blue-500 focus:ring-0.5 focus:ring-white dark:border-zinc-700 dark:bg-background dark:text-zinc-200 dark:focus:border-white/50 dark:focus:ring-white"
             style={{
               height: "40px",
               minHeight: "40px",

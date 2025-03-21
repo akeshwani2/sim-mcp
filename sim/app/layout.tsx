@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { createLogger } from '@/lib/logs/console-logger'
 import './globals.css'
 import { ZoomPrevention } from './zoom-prevention'
+import { CopilotKit } from "@copilotkit/react-core";
 
 const logger = createLogger('RootLayout')
 
@@ -62,19 +63,22 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-        />
-      </head>
-      <body suppressHydrationWarning>
-        <ZoomPrevention />
-        {children}
+    <html lang="en">
+      <body>
+        <CopilotKit 
+          runtimeUrl="/api/copilotkit"
+          // Alternatively, you can use publicApiKey if you have one
+          // publicApiKey="your-public-api-key"
+        >
+          {children}
+        </CopilotKit>
       </body>
     </html>
-  )
+  );
 }

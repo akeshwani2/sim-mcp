@@ -7,6 +7,7 @@ import {
   Dot,
   Globe,
   Plus,
+  StoreIcon,
   TerminalSquare,
   TerminalSquareIcon,
   Trash2,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import Link from 'next/link'
+import { MarketplacePopup } from './MarketplacePopup'
 
 type ConnectionType = 'stdio' | 'sse'
 
@@ -87,6 +89,7 @@ export function MCPConfigForm() {
   const [isLoading, setIsLoading] = useState(true)
   const [showAddServerForm, setShowAddServerForm] = useState(false)
   const [showExampleConfigs, setShowExampleConfigs] = useState(false)
+  const [showMarketplace, setShowMarketplace] = useState(false)
 
   // Calculate server statistics
   const totalServers = Object.keys(configs).length
@@ -207,29 +210,29 @@ export function MCPConfigForm() {
       {totalServers === 0 ? (
         <div className="flex flex-col items-center justify-center h-40 text-zinc-600 border border-zinc-800 rounded-md bg-background">
           <p className="text-sm mb-3">
-            Visit the{' '}
-            <Link href="/w/agents/marketplace" className="text-zinc-400 hover:text-zinc-300">
-              marketplace
-            </Link>{' '}
-            to find a server to connect to!
+            No servers connected yet. Add a server or browse the marketplace.
           </p>
-          <button
-            onClick={() => setShowAddServerForm(true)}
-            className="px-3 hover:scale-105 transition-all duration-300 cursor-pointer py-1.5 bg-background text-zinc-400 rounded border border-zinc-700 hover:bg-zinc-700 flex items-center gap-1.5 text-xs"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add your first server
-          </button>
+          <div className="flex gap-3">
+            <button
+              onClick={() => setShowAddServerForm(true)}
+              className="px-3 hover:scale-105 transition-all duration-300 cursor-pointer py-1.5 bg-background text-zinc-400 rounded border border-zinc-700 hover:bg-zinc-700 flex items-center gap-1.5 text-xs"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Add Server
+            </button>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3">
-          <button
-            onClick={() => setShowAddServerForm(true)}
-            className="px-3 hover:scale-105 transition-all duration-300 cursor-pointer py-1.5 bg-background text-zinc-400 text-center justify-center rounded border border-zinc-800 hover:bg-zinc-800 flex items-center gap-1.5 text-xs"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add Server
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setShowAddServerForm(true)}
+              className="px-3 flex-1 hover:scale-105 transition-all duration-300 cursor-pointer py-1.5 bg-background text-zinc-400 text-center justify-center rounded border border-zinc-800 hover:bg-zinc-800 flex items-center gap-1.5 text-xs"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              Add Server
+            </button>
+          </div>
           {Object.entries(configs).map(([name, config]) => (
             <div
               key={name}
@@ -381,6 +384,9 @@ export function MCPConfigForm() {
           </div>
         </div>
       )}
+
+      {/* Marketplace popup */}
+      <MarketplacePopup isOpen={showMarketplace} onClose={() => setShowMarketplace(false)} />
     </div>
   )
 }

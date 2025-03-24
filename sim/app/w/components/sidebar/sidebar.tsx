@@ -130,28 +130,6 @@ export function Sidebar() {
               className={clsx(
                 'flex !h-9 !w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8',
                 {
-                  'bg-accent': pathname === '/w/agents/marketplace',
-                }
-              )}
-            >
-              <Link href="/w/agents/marketplace">
-                <StoreIcon className="!h-5 !w-5" />
-                <span className="sr-only">Marketplace</span>
-              </Link>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="right">Marketplace</TooltipContent>
-        </Tooltip>
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              asChild
-              className={clsx(
-                'flex !h-9 !w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8',
-                {
                   'bg-accent': pathname === '/w/logs',
                 }
               )}

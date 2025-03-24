@@ -5,11 +5,14 @@ import { MCPConfigForm } from "./components/MCPConfigForm";
 // import { Sidebar } from "./components/Sidebar";
 import { useState, useEffect } from "react";
 import { CustomChatUI } from "./components/CustomChatUI";
+import { StoreIcon } from "lucide-react";
+import { MarketplacePopup } from "./components/MarketplacePopup";
 
 export default function Agents() {
   const [isChatOpen, setIsChatOpen] = useState(true);
   const [isConfigVisible, setIsConfigVisible] = useState(false);
   const [currentPage, setCurrentPage] = useState("home");
+  const [showMarketplace, setShowMarketplace] = useState(false);
 
   // Force dark mode and prevent body scrolling
   useEffect(() => {
@@ -37,11 +40,8 @@ export default function Agents() {
       {/* Client component that sets up the Copilot action handler */}
       <CopilotActionHandler />
 
-      {/* Pill-shaped sidebar */}
-      {/* <Sidebar onNavigate={handleNavigation} /> */}
-
       {/* Main content area - Now for chat, not configs */}
-      <div className="flex-1 p-4 md:p-8 lg:pl-8 lg:pr-[32vw] flex flex-col overflow-hidden">
+      <div className="flex-1 p-4 md:p-8 lg:pl-8 lg:pr-[32vw] flex flex-col overflow-hidden relative">
         {/* Chat UI takes the main area */}
         <div className="w-full h-full max-w-5xl mx-auto overflow-hidden">
           <CustomChatUI
@@ -53,9 +53,17 @@ export default function Agents() {
             }}
           />
         </div>
-      
-        
       </div>
+
+      {/* Marketplace floating button in bottom-right corner */}
+      <button
+        onClick={() => setShowMarketplace(true)}
+        className="fixed bottom-4 right-4 z-50 p-3 bg-zinc-900 text-white rounded-full shadow-xl border border-white/30 hover:bg-zinc-800 transition-colors group hover:scale-105 transform duration-200"
+        aria-label="Open Marketplace"
+      >
+        <StoreIcon className="h-5 w-5 group-hover:animate-pulse" />
+        <span className="absolute -top-1 -right-1 bg-white text-black text-[10px] font-semibold rounded-full w-5 h-5 flex items-center justify-center">+</span>
+      </button>
 
       {/* Mobile chat toggle button - Now toggles config panel instead */}
       <button
@@ -110,6 +118,9 @@ export default function Agents() {
       >
         <MCPConfigForm />
       </div>
+
+      {/* Marketplace popup */}
+      <MarketplacePopup isOpen={showMarketplace} onClose={() => setShowMarketplace(false)} />
     </div>
   );
 }

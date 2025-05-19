@@ -29,7 +29,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.38.0",
     "@cerebras/cerebras_cloud_sdk": "^1.23.0",
-    "@copilotkit/react-core": "^1.7.1",
+    "@copilotkit/react-core": "^1.8.12",
     "@copilotkit/react-ui": "^1.7.1",
     "@copilotkit/runtime": "^1.7.1",
     "@copilotkit/runtime-client-gql": "^1.7.1",
